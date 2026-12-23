@@ -3,6 +3,7 @@ package com.mert.booking.hotel;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mert.booking.common.BaseEntity;
 import com.mert.booking.room.Room;
 import jakarta.persistence.Column;
@@ -35,6 +36,7 @@ public class Hotel extends BaseEntity {
 
     private Integer starRating; // Integer instead of int, because int defaults to 0, means zero rated instead of not yet rated
 
+    @JsonIgnore // to stop endless loop
     @OneToMany (mappedBy = "hotel") // mappedBy = "hotel" means the hotel field in the Room class is the owner of the relationship, so we don't need a join table, and we don't need to specify a join column
     private List<Room> rooms = new ArrayList<>(); // One hotel can have many rooms, but a room can only belong to one hotel, so we don't need a list of hotels in the Room class
 
