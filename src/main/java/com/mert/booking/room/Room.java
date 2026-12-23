@@ -26,6 +26,7 @@ public class Room extends BaseEntity{
     @Column (nullable = false)
     private String type;
 
+    @NotBlank
     @Column (nullable = false)
     private String roomNumber;
 
