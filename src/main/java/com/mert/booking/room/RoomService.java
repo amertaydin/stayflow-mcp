@@ -1,5 +1,6 @@
 package com.mert.booking.room;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,5 +29,9 @@ public class RoomService {
             room.setHotel(hotel);
             return roomRepository.save(room);
         });
+    }
+
+    public List<Room> search(String city, Integer guests, BigDecimal pricePerNight) {
+        return roomRepository.findByHotelCityIgnoreCaseAndCapacityGreaterThanEqualAndPricePerNightLessThanEqual(city, guests, pricePerNight);
     }
 }
