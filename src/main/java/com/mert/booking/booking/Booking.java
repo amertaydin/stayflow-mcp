@@ -33,6 +33,8 @@ public class Booking extends BaseEntity {
     @Enumerated (EnumType.STRING)
     private BookingStatus status; // Enum, I need to create a BookingStatus enum, with values like PENDING, CONFIRMED, CANCELLED, etc.
 
+    private Integer guests;
+
     @ManyToOne
     @JoinColumn (name = "user_id", nullable = false) // foreign key column in the bookings table, must be named user_id, nullable = false means a booking must belong to a user
     private User user;
