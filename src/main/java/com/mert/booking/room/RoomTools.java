@@ -17,7 +17,7 @@ public class RoomTools {
         this.roomService = roomService;
     }
 
-    @McpTool(name = "search_rooms", description = "Search for rooms by city, number of guests, and maximum price per night in euros. Does not check dates or avavilability.",
+    @McpTool(name = "search_rooms", description = "Search for rooms by city, number of guests, and maximum price per night in euros. Does not check dates or availability.",
         annotations = @McpTool.McpAnnotations(readOnlyHint = true, destructiveHint = false))
         public List<Room> searchRooms(
             @McpToolParam(description = "City name, for example Amsterdam") String city,
